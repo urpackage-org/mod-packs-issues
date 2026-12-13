@@ -1,0 +1,88 @@
+name: Bug report
+description: Something is broken in a released urPackage pack.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please check the [known issues list](https://urpackage.net/known-issues.html) first.
+  - type: dropdown
+    id: pack
+    attributes:
+      label: Pack
+      description: Which pack has the bug?
+      options:
+        - Unreal Championship 2 Roster (UT2004)
+        - UT3 Roster / UT3 Characters for UT2004
+        - Unreal Tournament (1999) Roster (UT2004)
+        - Hebeny (UC1 Memphis) (UT2004)
+        - Mr. Crow & Harlequin (UT3)
+        - Cathode & Divisor (UT3)
+        - UT99 Robots (UT3)
+        - Nova Terra (UT3 or UT2004)
+        - Jeanette (UT3)
+        - Gears of War Marcus & Dom (UT2004)
+        - UC2 Music mutator (UT2004)
+        - UC2 death effects mutator (UT2004)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Pack version
+      description: From the download name or readme.
+      placeholder: "e.g. FinalRev 5.5.2, v1.2, v1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - Unreal Tournament 2004
+        - Unreal Tournament 3
+    validations:
+      required: true
+  - type: input
+    id: patch
+    attributes:
+      label: Game version and patch
+      description: Where you got the game and which patch it runs.
+      placeholder: "e.g. UT2004 3369 (Steam), UT2004 OldUnreal patch, UT3 2.1 Black Edition"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What went wrong
+      description: What did you see, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start a Deathmatch on DM-Rankin
+        2. Pick the character ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "UT2004: System/UT2004.log. UT3: My Documents/My Games/Unreal Tournament 3/UTGame/Logs/Launch.log. Paste the lines around the error."
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or video
+      description: Drag images in here, or paste a link.
+  - type: textarea
+    id: other-mods
+    attributes:
+      label: Other mods installed
+      description: Other characters, mutators or patches you run with it, if any.

@@ -1,0 +1,42 @@
+name: Label pack
+# Adds the pack label that matches the "Pack" dropdown of the bug form.
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const map = {
+              "Unreal Championship 2 Roster": "pack: UC2 Roster",
+              "UT3 Roster / UT3 Characters for UT2004": "pack: UT3 Roster",
+              "Unreal Tournament (1999) Roster": "pack: UT99 Roster",
+              "Hebeny (UC1 Memphis)": "pack: Hebeny",
+              "Mr. Crow & Harlequin": "pack: Mr. Crow & Harlequin",
+              "Cathode & Divisor": "pack: Cathode & Divisor",
+              "UT99 Robots": "pack: UT99 Robots",
+              "Nova Terra": "pack: Nova Terra",
+              "Jeanette": "pack: Jeanette",
+              "Gears of War Marcus & Dom": "pack: GoW Marcus & Dom",
+              "UC2 Music mutator": "pack: UC2 Music",
+              "UC2 death effects mutator": "pack: UC2 Death Effects",
+            };
+            const body = context.payload.issue.body || "";
+            const m = body.match(/### Pack\s+([^\n]+)/);
+            if (!m) return;
+            const picked = m[1].trim();
+            const key = Object.keys(map).find(k => picked.startsWith(k));
+            if (!key) return;
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              labels: [map[key]],
+            });
