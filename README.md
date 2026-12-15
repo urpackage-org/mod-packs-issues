@@ -26,6 +26,7 @@ No GitHub account? Email **urpackage@gmail.com** or comment on the pack's ModDB 
 
 ## Not a pack bug?
 
+- **Questions, install help, chat**: the [urPackage Discord](https://discord.gg/PQfaxc952) (#modding-help). Bugs still go in a bug report here, so they get tracked.
 - **Unrealizer** (the tool): [urpackage-org/Unrealizer issues](https://github.com/urpackage-org/Unrealizer/issues)
 - **Paid work on your own files**: [urpackage.net/commissions.html](https://urpackage.net/commissions.html)
 
