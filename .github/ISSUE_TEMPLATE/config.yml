@@ -3,6 +3,9 @@ contact_links:
   - name: Known issues list
     url: https://urpackage.net/known-issues.html
     about: Check here first. Your bug may already be listed.
+  - name: Questions and install help (Discord)
+    url: https://discord.gg/PQfaxc952
+    about: Ask in #modding-help on the urPackage Discord. Bugs still go in a bug report here.
   - name: Unrealizer bug or feature request
     url: https://github.com/urpackage-org/Unrealizer/issues
     about: Unrealizer (the asset tool) has its own issue tracker.
